@@ -1,0 +1,616 @@
+/* ==========================================================================
+   jtriley.com — Flint Landing Page
+   Built on Flint tokens.css (dark, square-cornered, warm off-black surfaces,
+   off-white strokes, Chakra Petch + Cascadia Mono) & responsive Flexbox.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: var(--space-0);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-canvas);
+  color: var(--color-text-default);
+  font: var(--text-body);
+  letter-spacing: var(--text-body-letter-spacing);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: var(--space-0);
+}
+
+ul {
+  padding: var(--space-0);
+  list-style: none;
+}
+
+a {
+  color: var(--color-text-default);
+  text-decoration: none;
+  transition:
+    color var(--motion-transition-default),
+    background-color var(--motion-transition-default),
+    border-color var(--motion-transition-default);
+}
+
+:focus-visible {
+  outline: var(--border-focus);
+  outline-offset: var(--border-width-1);
+  border-radius: var(--radius-none);
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-4);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-accent-default);
+  color: var(--color-text-on-accent);
+  font: var(--text-label);
+  letter-spacing: var(--text-label-letter-spacing);
+  border-radius: var(--radius-none);
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+  color: var(--color-text-on-accent);
+}
+
+/* Flint 16px outline icon */
+.icon {
+  width: var(--space-4);
+  height: var(--space-4);
+  flex-shrink: 0;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Container
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: 54rem;
+  margin-inline: auto;
+  padding-inline: var(--space-page);
+}
+
+/* --------------------------------------------------------------------------
+   Header & Navigation
+   -------------------------------------------------------------------------- */
+.site-header {
+  border-bottom: var(--border-subtle);
+}
+
+.nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-8);
+  font: var(--text-code);
+  letter-spacing: var(--text-code-letter-spacing);
+  color: var(--color-text-default);
+}
+
+.site-brand:hover {
+  color: var(--color-text-bright);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-8);
+  padding-inline: var(--space-3);
+  font: var(--text-label);
+  letter-spacing: var(--text-label-letter-spacing);
+  color: var(--color-text-muted);
+  border-radius: var(--radius-none);
+}
+
+.nav-links a:hover {
+  color: var(--color-text-default);
+  background-color: var(--color-bg-muted);
+}
+
+.nav-links a:active {
+  background-color: var(--color-bg-active);
+}
+
+/* --------------------------------------------------------------------------
+   Main Landing Page Flow
+   -------------------------------------------------------------------------- */
+main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-stack);
+  padding-block: var(--space-6);
+}
+
+.hero-title {
+  font: var(--text-display);
+  letter-spacing: var(--text-display-letter-spacing);
+  color: var(--color-text-default);
+}
+
+.hero-bio {
+  max-width: 38rem;
+  font: var(--text-body);
+  letter-spacing: var(--text-body-letter-spacing);
+  color: var(--color-text-muted);
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+/* Flint secondary button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--space-8);
+  padding: var(--space-1) var(--space-4);
+  background-color: transparent;
+  border: var(--component-button-border-secondary);
+  border-radius: var(--radius-none);
+  box-shadow: var(--component-button-shadow);
+  color: var(--color-text-default);
+  font: var(--text-label);
+  letter-spacing: var(--text-label-letter-spacing);
+}
+
+.btn:hover {
+  background-color: var(--color-bg-muted);
+  border: var(--border-bright);
+  box-shadow: var(--component-button-shadow-hover);
+  color: var(--color-text-bright);
+}
+
+.btn:active {
+  background-color: var(--color-bg-active);
+}
+
+/* --------------------------------------------------------------------------
+   Sections
+   -------------------------------------------------------------------------- */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-grid);
+  scroll-margin-top: var(--space-8);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-row);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--border-default);
+}
+
+.section-title {
+  font: var(--text-title);
+  letter-spacing: var(--text-title-letter-spacing);
+  color: var(--color-text-default);
+}
+
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--space-8);
+  padding-inline: var(--space-2);
+  font: var(--text-label);
+  letter-spacing: var(--text-label-letter-spacing);
+  color: var(--color-text-muted);
+  border-radius: var(--radius-none);
+}
+
+.section-link:hover {
+  color: var(--color-text-default);
+  background-color: var(--color-bg-muted);
+}
+
+.section-link:active {
+  background-color: var(--color-bg-active);
+}
+
+/* --------------------------------------------------------------------------
+   Articles (Substack — divider-separated editorial rows)
+   -------------------------------------------------------------------------- */
+.article-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.article-item {
+  border-bottom: var(--border-subtle);
+}
+
+.article-item:last-child {
+  border-bottom: none;
+}
+
+.article-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-4);
+  border-left: var(--border-width-1) solid transparent;
+  border-radius: var(--radius-none);
+}
+
+.article-row:hover {
+  background-color: var(--color-bg-muted);
+  border-left-color: var(--color-border-bright);
+}
+
+.article-row:active {
+  background-color: var(--color-bg-active);
+}
+
+.article-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-row);
+}
+
+.item-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: var(--text-heading);
+  letter-spacing: var(--text-heading-letter-spacing);
+  color: var(--color-text-default);
+}
+
+.article-row:hover .item-title,
+.project-card:hover .item-title {
+  color: var(--color-text-bright);
+}
+
+.item-date {
+  font: var(--text-code);
+  letter-spacing: var(--text-code-letter-spacing);
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+}
+
+.item-summary {
+  max-width: 44rem;
+  font: var(--text-body);
+  letter-spacing: var(--text-body-letter-spacing);
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   GitHub Projects (Flint raised cards in Flexbox wrap grid)
+   -------------------------------------------------------------------------- */
+.project-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-grid);
+}
+
+.project-item {
+  flex: 1 1 20rem;
+  display: flex;
+}
+
+.project-card {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-surface);
+  border: var(--border-default);
+  border-radius: var(--radius-none);
+  transition: border-color var(--motion-transition-default);
+}
+
+.project-card:has(.project-header:hover),
+.project-card:has(.project-header:focus-visible) {
+  border: var(--border-bright);
+}
+
+.project-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--component-card-header-padding-y) var(--component-card-padding);
+  background-color: var(--component-card-header-bg);
+  border-bottom: var(--component-card-header-border);
+  color: var(--color-text-default);
+}
+
+.project-header:hover {
+  background-color: var(--color-bg-muted);
+  border-bottom-color: var(--color-border-strong);
+}
+
+.project-header:hover .item-title {
+  color: var(--color-text-bright);
+}
+
+.project-header:active {
+  background-color: var(--color-bg-active);
+}
+
+.project-body {
+  flex: 1 1 auto;
+  padding: var(--component-card-padding);
+}
+
+.inline-link {
+  color: var(--color-text-default);
+  border-bottom: var(--border-width-1) solid var(--color-border-strong);
+}
+
+.inline-link:hover {
+  color: var(--color-text-bright);
+  border-bottom-color: var(--color-border-bright);
+  background-color: var(--color-bg-muted);
+}
+
+.inline-link:active {
+  background-color: var(--color-bg-active);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--component-badge-padding-y) var(--space-2);
+  border: var(--component-badge-border-width) solid var(--color-border-default);
+  border-radius: var(--radius-none);
+  font: var(--text-eyebrow);
+  letter-spacing: var(--text-eyebrow-letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+.tag-human {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-default);
+}
+
+/* --------------------------------------------------------------------------
+   Cool People I Know (Flexbox directory)
+   -------------------------------------------------------------------------- */
+.people-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.person-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+  border-bottom: var(--border-subtle);
+}
+
+.person-row:last-child {
+  border-bottom: none;
+}
+
+.person-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-row);
+}
+
+.person-bio {
+  max-width: 44rem;
+  font: var(--text-body);
+  letter-spacing: var(--text-body-letter-spacing);
+  color: var(--color-text-muted);
+}
+
+.person-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+}
+
+.person-name {
+  font: var(--text-heading);
+  letter-spacing: var(--text-heading-letter-spacing);
+  color: var(--color-text-default);
+}
+
+.person-handle {
+  font: var(--text-code);
+  letter-spacing: var(--text-code-letter-spacing);
+  color: var(--color-text-subtle);
+}
+
+.person-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.person-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--space-8);
+  padding: var(--space-1) var(--space-3);
+  background-color: transparent;
+  border: var(--component-button-border-secondary);
+  border-radius: var(--radius-none);
+  font: var(--text-label);
+  letter-spacing: var(--text-label-letter-spacing);
+  color: var(--color-text-default);
+}
+
+.person-link:hover {
+  background-color: var(--color-bg-muted);
+  border: var(--border-bright);
+  color: var(--color-text-bright);
+}
+
+.person-link:active {
+  background-color: var(--color-bg-active);
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  border-top: var(--border-subtle);
+  padding-block: var(--space-8);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.footer-brand {
+  font: var(--text-code);
+  letter-spacing: var(--text-code-letter-spacing);
+  color: var(--color-text-subtle);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-8);
+  padding-inline: var(--space-3);
+  font: var(--text-label);
+  letter-spacing: var(--text-label-letter-spacing);
+  color: var(--color-text-muted);
+}
+
+.footer-links a:hover {
+  color: var(--color-text-default);
+  background-color: var(--color-bg-muted);
+}
+
+.footer-links a:active {
+  background-color: var(--color-bg-active);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive (Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .container {
+    padding-inline: var(--space-5);
+  }
+
+  main {
+    gap: var(--space-12);
+    padding-top: var(--space-10);
+    padding-bottom: var(--space-12);
+  }
+
+  .hero {
+    padding-block: var(--space-4);
+  }
+
+  .social-links {
+    width: 100%;
+  }
+
+  .btn {
+    flex: 1 1 auto;
+  }
+
+  .article-row {
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .project-item {
+    flex-basis: 100%;
+  }
+
+  .person-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Reduced motion — Flint removes transitions entirely */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
